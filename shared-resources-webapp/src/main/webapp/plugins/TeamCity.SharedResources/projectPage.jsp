@@ -30,6 +30,32 @@
   .resourcesDialog {
     width: 49em;
   }
+
+  /* Keep footer styles local for older TeamCity servers. */
+  #resourcesFormDialog .popupSaveButtonsBlock {
+    height: auto;
+    min-height: 32px;
+    white-space: normal;
+  }
+
+  #resourcesFormDialog .popupSaveButtonsBlock > .dialogActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--ring-unit, 8px);
+    margin-inline-start: auto;
+  }
+
+  #resourcesFormDialog .popupSaveButtonsBlock > .dialogActions .btn {
+    flex-shrink: 0;
+    margin: 0;
+  }
+
+  #resourcesFormDialog .popupSaveButtonsBlock > .dialogActions .progressRing {
+    float: none;
+    margin-inline: 0;
+  }
 </style>
 
 <script type="text/javascript">

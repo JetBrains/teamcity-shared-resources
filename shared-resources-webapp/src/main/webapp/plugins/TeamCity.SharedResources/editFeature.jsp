@@ -42,6 +42,32 @@
     position:static;
     border: 1px solid #CCCCCC;
   }
+
+  /* Keep footer styles local for older TeamCity servers. */
+  #locksDialog .popupSaveButtonsBlock {
+    height: auto;
+    min-height: 32px;
+    white-space: normal;
+  }
+
+  #locksDialog .popupSaveButtonsBlock > .dialogActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--ring-unit, 8px);
+    margin-inline-start: auto;
+  }
+
+  #locksDialog .popupSaveButtonsBlock > .dialogActions .btn {
+    flex-shrink: 0;
+    margin: 0;
+  }
+
+  #locksDialog .popupSaveButtonsBlock > .dialogActions .progressRing {
+    float: none;
+    margin-inline: 0;
+  }
 </style>
 
 <script type="text/javascript">
@@ -565,8 +591,10 @@ BS.LocksDialog = OO.extend(BS.AbstractModalDialog, {
         <bs:out value="No resources available. Please add resource in the project settings."/>
       </div>
       <div class="popupSaveButtonsBlock">
-        <forms:submit id="locksDialogSubmit" type="button" label="Save" onclick="BS.LocksDialog.submit();"/>
-        <forms:cancel onclick="BS.LocksDialog.close()" showdiscardchangesmessage="false"/>
+        <div class="dialogActions">
+          <forms:cancel href="#" onclick="BS.LocksDialog.close()" showdiscardchangesmessage="false"/>
+          <forms:submit id="locksDialogSubmit" type="button" label="Save" onclick="BS.LocksDialog.submit();"/>
+        </div>
       </div>
     </bs:dialog>
     <c:if test="${canEdit}">
